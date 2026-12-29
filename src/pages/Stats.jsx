@@ -9,7 +9,7 @@ export default function Stats() {
   return (
     <>
       <PageTitle title="Player stats">
-        {data.settings.season_label}, league, cup and playoff matches. Clean sheets count for goalkeepers and defenders.
+        {data.settings.season_label}, league, cup and playoff matches. Goalkeepers and defenders have separate clean sheet tables.
       </PageTitle>
       {selections.length > 0 && (
         <section className="wrap section">

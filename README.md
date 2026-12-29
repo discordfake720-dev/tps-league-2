@@ -42,6 +42,10 @@ Everything else in the dashboard works without this step.
 Supabase supplies its secret key to the function, so there is nothing to copy.
 Optionally set an `ALLOWED_ORIGIN` secret to your website address.
 
+## Clean sheet choice
+
+Run `supabase/migrations/20261229010000_clean_sheets.sql` once (after the earlier files).
+
 ## Discord announcements
 
 See [DISCORD-SETUP.md](DISCORD-SETUP.md).
@@ -59,7 +63,7 @@ Suggested order for a new league: **League settings, Teams, Players, Fixtures, R
 | Move a player between clubs | Transfers (undo removes the latest move) |
 | Write and publish news, with an image | News |
 | Create a cup or playoffs, choose seeding, schedule ties | Cup & playoffs |
-| Pick the Man of the Match, enter penalties | Fixtures & results > Result |
+| Pick the Man of the Match, clean sheets (0, 0.5, 1), enter penalties | Fixtures & results > Result |
 | Add a YouTube highlight to a match or article | Fixtures & results > Edit, or News |
 | Pick a Team of the Week (5, 7 or 11-a-side) | Team of the Week |
 

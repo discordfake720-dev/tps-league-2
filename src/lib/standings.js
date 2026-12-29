@@ -43,7 +43,8 @@ export function computeStandings(teams, fixtures, results, settings) {
 
 /**
  * Map of player id -> season totals, counting league, cup and playoff matches.
- * A clean sheet goes to goalkeepers and defenders whose team conceded nothing.
+ * Clean sheets go to goalkeepers and defenders: the value the admin chose (0, 0.5
+ * or 1), otherwise 1 if their team conceded nothing.
  */
 export function computePlayerStats(fixtures, stats, settings, results = [], players = []) {
   const counted = new Map(
@@ -63,7 +64,7 @@ export function computePlayerStats(fixtures, stats, settings, results = [], play
     t.assists += s.assists;
     if (result) {
       const conceded = s.team_id === fixture.home_team_id ? result.away_score : result.home_score;
-      if (conceded === 0 && ['GK', 'DF'].includes(position.get(s.player_id))) t.cleanSheets += 1;
+      if (['GK', 'DF'].includes(position.get(s.player_id))) t.cleanSheets += Number(s.clean_sheet ?? (conceded === 0 ? 1 : 0));
       if (result.motm_player_id === s.player_id) t.motm += 1;
     }
     totals.set(s.player_id, t);

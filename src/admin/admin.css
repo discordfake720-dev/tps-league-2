@@ -88,3 +88,5 @@ fieldset.field { min-width: 0; }
 .announce-history li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
 .announce-history small { display: block; color: var(--grey); }
 @media (max-width: 900px) { .announce { grid-template-columns: minmax(0, 1fr); } }
+.stat-row .clean-sheet { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; font-size: .85rem; }
+.stat-row .clean-sheet select { width: auto; }

@@ -16,14 +16,14 @@ export default function ResultEditor({ fixture, onClose }) {
   const shootout = Boolean(fixture.competition_id) && score.home !== '' && Number(score.home) === Number(score.away);
   const [lineup, setLineup] = useState(() =>
     Object.fromEntries(
-      data.stats.filter((s) => s.fixture_id === fixture.id).map((s) => [s.player_id, { team_id: s.team_id, goals: s.goals, assists: s.assists }]),
+      data.stats.filter((s) => s.fixture_id === fixture.id).map((s) => [s.player_id, { team_id: s.team_id, goals: s.goals, assists: s.assists, clean_sheet: s.clean_sheet ?? '' }]),
     ),
   );
 
   const toggle = (player, teamId, on) =>
     setLineup((current) => {
       const next = { ...current };
-      if (on) next[player.id] = { team_id: teamId, goals: 0, assists: 0 };
+      if (on) next[player.id] = { team_id: teamId, goals: 0, assists: 0, clean_sheet: '' };
       else delete next[player.id];
       return next;
     });
@@ -35,6 +35,7 @@ export default function ResultEditor({ fixture, onClose }) {
     e.preventDefault();
     const stats = Object.entries(lineup).map(([player_id, s]) => ({
       player_id, team_id: s.team_id, goals: Number(s.goals) || 0, assists: Number(s.assists) || 0,
+      clean_sheet: (s.clean_sheet ?? '') === '' ? null : Number(s.clean_sheet),
     }));
     const ok = await run(
       () => saveResult({
@@ -119,6 +120,17 @@ export default function ResultEditor({ fixture, onClose }) {
                         onChange={(e) => setStat(p.id, key, e.target.value)}
                       />
                     ))}
+                    {s && (p.position === 'GK' || p.position === 'DF') && (
+                      <label className="clean-sheet">
+                        <span>Clean sheet</span>
+                        <select aria-label={`${p.name} clean sheet`} value={s.clean_sheet === '' ? '' : String(Number(s.clean_sheet))} onChange={(e) => setStat(p.id, 'clean_sheet', e.target.value)}>
+                          <option value="">Automatic</option>
+                          <option value="0">None</option>
+                          <option value="0.5">Half (0.5)</option>
+                          <option value="1">Full (1)</option>
+                        </select>
+                      </label>
+                    )}
                   </div>
                 );
               })}

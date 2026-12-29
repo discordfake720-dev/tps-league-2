@@ -403,3 +403,4 @@ a.bracket-tie:hover { box-shadow: 6px 6px 0 var(--ink); }
   .player-layout { grid-template-columns: minmax(0, 1fr); }
   .player-card { width: min(360px, 100%); margin-inline: auto; }
 }
+.tabs.grid button:last-child:nth-child(odd) { grid-column: 1 / -1; }

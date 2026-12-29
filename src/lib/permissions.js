@@ -7,7 +7,7 @@ export const ROLES = {
 };
 
 const ACCESS = {
-  admin: ['overview', 'teams', 'players', 'fixtures', 'cups', 'totw', 'transfers', 'news', 'settings', 'users', 'account'],
+  admin: ['overview', 'teams', 'players', 'fixtures', 'cups', 'totw', 'transfers', 'news', 'announce', 'settings', 'users', 'account'],
   editor: ['overview', 'fixtures', 'totw', 'news', 'account'],
   viewer: [],
 };

@@ -14,6 +14,7 @@ import CupsAdmin from './CupsAdmin';
 import TeamOfWeekAdmin from './TeamOfWeekAdmin';
 import TransfersAdmin from './TransfersAdmin';
 import NewsAdmin from './NewsAdmin';
+import AnnounceAdmin from './AnnounceAdmin';
 import SettingsAdmin from './SettingsAdmin';
 import UsersAdmin from './UsersAdmin';
 import Account from './Account';
@@ -28,6 +29,7 @@ const SECTIONS = [
   ['totw', 'Team of the Week', TeamOfWeekAdmin],
   ['transfers', 'Transfers', TransfersAdmin],
   ['news', 'News', NewsAdmin],
+  ['announce', 'Announce', AnnounceAdmin],
   ['settings', 'League settings', SettingsAdmin],
   ['users', 'Users', UsersAdmin],
   ['account', 'My password', Account],

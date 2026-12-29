@@ -42,6 +42,10 @@ Everything else in the dashboard works without this step.
 Supabase supplies its secret key to the function, so there is nothing to copy.
 Optionally set an `ALLOWED_ORIGIN` secret to your website address.
 
+## Discord announcements
+
+See [DISCORD-SETUP.md](DISCORD-SETUP.md).
+
 ## 4. Using the dashboard
 
 Suggested order for a new league: **League settings, Teams, Players, Fixtures, Results, News**.

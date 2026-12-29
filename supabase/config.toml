@@ -6,3 +6,9 @@ minimum_password_length = 10
 
 [functions.manage-users]
 verify_jwt = false
+
+[functions.announce]
+verify_jwt = false
+
+[functions.discord-interactions]
+verify_jwt = false

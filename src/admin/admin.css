@@ -78,3 +78,13 @@ fieldset.field { min-width: 0; }
 @media (max-width: 600px) { .builder-match { grid-template-columns: 1fr; gap: .25rem; text-align: center; border-bottom: 1px solid var(--line); } }
 .picks { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 @media (max-width: 600px) { .picks { grid-template-columns: 1fr; } }
+.announce { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin-bottom: 2rem; }
+.announce-signup { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding: .75rem 1rem; border: 2px solid var(--ink); }
+.discord-preview { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1rem; border-left: 6px solid var(--ink); background: var(--soft); overflow-wrap: anywhere; }
+.discord-from { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; }
+.discord-text { white-space: pre-wrap; }
+.discord-button { padding: .4rem .9rem; background: var(--ink); color: var(--paper); font-weight: 700; border-radius: 3px; }
+.discord-link { color: var(--grey); }
+.announce-history li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.announce-history small { display: block; color: var(--grey); }
+@media (max-width: 900px) { .announce { grid-template-columns: minmax(0, 1fr); } }

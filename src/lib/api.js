@@ -148,3 +148,12 @@ export async function manageUser(body) {
   }
   return data;
 }
+
+export async function announce(body) {
+  const { data, error } = await supabase.functions.invoke('announce', { body });
+  if (error) {
+    const detail = await error.context?.json?.().catch(() => null);
+    throw new Error(detail?.error ?? 'Could not reach the announce function. Check that it is deployed (see DISCORD-SETUP.md).');
+  }
+  return data;
+}

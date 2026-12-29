@@ -42,7 +42,7 @@ export default function Fixtures() {
         {groups.map((group) => (
           <section key={group} className="matchday">
             <h2>{group}</h2>
-            <FixtureList fixtures={list.filter((f) => fixtureLabel(f) === group)} />
+            <FixtureList predict fixtures={list.filter((f) => fixtureLabel(f) === group)} />
           </section>
         ))}
       </div>

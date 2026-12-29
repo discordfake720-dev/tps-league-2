@@ -9,6 +9,7 @@ const LINKS = [
   ['/fixtures', 'Fixtures & results'],
   ['/cups', 'Cup & playoffs'],
   ['/stats', 'Stats'],
+  ['/predictions', 'Predictions'],
   ['/teams', 'Teams'],
   ['/players', 'Players'],
   ['/transfers', 'Transfers'],

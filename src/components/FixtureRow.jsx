@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import { formatDay, formatTime, STATUSES } from '../lib/format';
 import { useLeague } from '../lib/LeagueContext';
 import Crest from './Crest';
+import Predict from './Predict';
 
-export default function FixtureRow({ fixture }) {
+export default function FixtureRow({ fixture, predict }) {
   const { teamById, resultByFixture } = useLeague();
   const home = teamById.get(fixture.home_team_id);
   const away = teamById.get(fixture.away_team_id);
@@ -32,10 +33,11 @@ export default function FixtureRow({ fixture }) {
         </span>
         <span className={`status status-${fixture.status}`}>{STATUSES[fixture.status]}</span>
       </Link>
+      {predict && fixture.status === 'scheduled' && new Date(fixture.kickoff) > new Date() && <Predict fixture={fixture} compact />}
     </li>
   );
 }
 
-export function FixtureList({ fixtures }) {
-  return <ul className="fixtures">{fixtures.map((f) => <FixtureRow key={f.id} fixture={f} />)}</ul>;
+export function FixtureList({ fixtures, predict }) {
+  return <ul className="fixtures">{fixtures.map((f) => <FixtureRow key={f.id} fixture={f} predict={predict} />)}</ul>;
 }

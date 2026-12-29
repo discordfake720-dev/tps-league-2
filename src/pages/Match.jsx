@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import Avatar from '../components/Avatar';
 import Video from '../components/Video';
+import Predict from '../components/Predict';
 import Crest from '../components/Crest';
 import { FixtureList } from '../components/FixtureRow';
 import { formatDate, formatTime, STATUSES } from '../lib/format';
@@ -50,6 +51,7 @@ export default function Match() {
         </div>
       </header>
       <div className="wrap section">
+        <Predict key={fixture.id} fixture={fixture} />
         <Video url={fixture.video_url} title={`Highlights: ${sides[0].team?.name} v ${sides[1].team?.name}`} />
         {star && (
           <Link to={`/players/${star.id}`} className="motm">

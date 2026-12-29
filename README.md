@@ -50,6 +50,12 @@ Run `supabase/migrations/20261229010000_clean_sheets.sql` once (after the earlie
 
 Run `supabase/migrations/20261229020000_totw_ratings.sql` once.
 
+## Match predictions
+
+Run `supabase/migrations/20261229030000_predictions.sql` once. Visitors pick home, draw or
+away until kick-off. Votes are anonymous and counted once per browser, so treat them as a
+bit of fun, not a secure poll.
+
 ## Discord announcements
 
 See [DISCORD-SETUP.md](DISCORD-SETUP.md).

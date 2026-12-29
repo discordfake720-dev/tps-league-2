@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { formatDay, formatTime } from '../lib/format';
 import { useLeague } from '../lib/LeagueContext';
 import Crest from './Crest';
+import Predict from './Predict';
 
 const WORDS = { W: 'win', D: 'draw', L: 'loss' };
 
@@ -64,6 +65,7 @@ export default function NextMatch() {
           {away}
         </div>
         <Countdown to={fixture.kickoff} />
+        <Predict key={fixture.id} fixture={fixture} />
         <Link to={`/match/${fixture.id}`} className="button invert">Match details</Link>
       </div>
     </section>

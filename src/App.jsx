@@ -15,6 +15,7 @@ import News from './pages/News';
 import Article from './pages/Article';
 import Cups from './pages/Cups';
 import Stats from './pages/Stats';
+import Predictions from './pages/Predictions';
 import NotFound from './pages/NotFound';
 
 const Admin = lazy(() => import('./admin/Admin'));
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="match/:id" element={<Match />} />
           <Route path="cups" element={<Cups />} />
           <Route path="stats" element={<Stats />} />
+          <Route path="predictions" element={<Predictions />} />
           <Route path="teams" element={<Teams />} />
           <Route path="teams/:id" element={<TeamProfile />} />
           <Route path="players" element={<Players />} />

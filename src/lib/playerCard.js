@@ -56,7 +56,7 @@ export async function drawPlayerCard(canvas, { player, team, position, stats, le
 
   // Slanted streaks and centre circle from the league artwork.
   ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,.09)';
+  ctx.strokeStyle = 'rgba(157,116,255,.28)';
   for (const [x, width] of [[440, 60], [540, 18], [590, 6]]) {
     ctx.lineWidth = width;
     ctx.beginPath();
@@ -64,6 +64,7 @@ export async function drawPlayerCard(canvas, { player, team, position, stats, le
     ctx.lineTo(x - 200, 640);
     ctx.stroke();
   }
+  ctx.strokeStyle = 'rgba(255,255,255,.09)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(centre, 340, 265, 0, Math.PI * 2);
@@ -108,7 +109,7 @@ export async function drawPlayerCard(canvas, { player, team, position, stats, le
   text(ctx, player.name.toUpperCase(), centre, 680, { size: 112 });
   text(ctx, team?.name ?? 'Free agent', centre, 732, { size: 40, weight: 600, squeeze: 0.85, color: '#bbb' });
 
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = '#9d74ff';
   ctx.fillRect(60, 762, CARD_WIDTH - 120, 5);
   const step = (CARD_WIDTH - 120) / stats.length;
   stats.forEach(([label, value], i) => {
@@ -116,6 +117,7 @@ export async function drawPlayerCard(canvas, { player, team, position, stats, le
     text(ctx, String(value), x, 872, { size: 104, max: step - 10 });
     text(ctx, label, x, 912, { size: 30, weight: 600, squeeze: 0.8, max: step - 8, color: '#bbb' });
   });
+  ctx.fillStyle = '#fff';
   ctx.fillRect(60, 935, CARD_WIDTH - 120, 2);
 
   if (badge) ctx.drawImage(badge, 60, 946, 60, 60);

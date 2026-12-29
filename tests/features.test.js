@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanVideoUrl, youtubeId } from '../src/lib/video.js';
-import { FORMATIONS, formationLines } from '../src/lib/formations.js';
+import { cleanRating, positionLabel, FORMATIONS, formationLines } from '../src/lib/formations.js';
 
 test('accepts common YouTube links and nothing else', () => {
   for (const url of [
@@ -22,4 +22,13 @@ test('formations have the right number of places', () => {
     assert.equal(places.length, Number(label.split('-')[0]), formation);
     assert.deepEqual(places.map((p) => p.index), places.map((_, i) => i));
   }
+});
+
+test('ratings and position labels', () => {
+  assert.equal(cleanRating(''), null);
+  assert.equal(cleanRating('8,55'), 8.6);
+  assert.equal(cleanRating(10), 10);
+  for (const bad of ['0', '11', 'abc']) assert.throws(() => cleanRating(bad));
+  assert.equal(positionLabel({}, 'FW'), 'ST');
+  assert.equal(positionLabel({ pos: 'LW' }, 'FW'), 'LW');
 });

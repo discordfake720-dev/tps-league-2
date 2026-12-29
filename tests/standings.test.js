@@ -54,3 +54,11 @@ test('cup matches do not change the league table', () => {
   const cup = { ...match(1, 'a', 'b'), competition_id: 'c' };
   assert.ok(computeStandings(teams, [cup], [score(1, 4, 0)], settings).every((r) => r.played === 0));
 });
+
+test('admin-chosen clean sheets override the automatic one and allow halves', () => {
+  const fixtures = [1, 2, 3].map((id) => ({ id, season: 's', status: 'completed', home_team_id: 'h', away_team_id: 'a' }));
+  const results = [{ fixture_id: 1, home_score: 0, away_score: 2 }, { fixture_id: 2, home_score: 1, away_score: 0 }, { fixture_id: 3, home_score: 0, away_score: 0 }];
+  const line = (fixture_id, clean_sheet) => ({ fixture_id, player_id: 'd', team_id: 'h', goals: 0, assists: 0, clean_sheet });
+  const totals = computePlayerStats(fixtures, [line(1, 0.5), line(2, null), line(3, 0)], { current_season: 's' }, results, [{ id: 'd', position: 'DF' }]);
+  assert.equal(totals.get('d').cleanSheets, 1.5);
+});

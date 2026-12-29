@@ -214,6 +214,7 @@ export const team_of_week = [
     season: settings.current_season,
     title: `Matchday ${PLAYED_MATCHDAYS}`,
     formation: '2-3-1',
+    details: [8.4, 8.1, 7.9, 8.8, 8.2, 7.7, 9.3].map((rating) => ({ pos: null, rating })),
     picks: [...best('GK', 1), ...best('DF', 2), ...best('MF', 3), ...best('FW', 1)],
     published: true,
     created_at: '2026-12-20T12:00:00.000Z',

@@ -3,14 +3,16 @@ import Pitch from '../components/Pitch';
 import { Empty } from '../components/State';
 import { deleteRow, saveRow } from '../lib/api';
 import { POSITIONS } from '../lib/format';
-import { FORMATIONS, formationLines } from '../lib/formations';
+import { cleanRating, FORMATIONS, formationLines, PITCH_POSITIONS, positionLabel } from '../lib/formations';
 import { useLeague } from '../lib/LeagueContext';
 import { AdminHead, Confirm, FormModal, RowButton, useAction } from './ui';
 
-function Picks({ formation, picks, onChange }) {
+function Picks({ formation, picks, details, onChange, onDetails }) {
   const { data, teamById } = useLeague();
   const chosen = new Set(picks.filter(Boolean));
   const places = formationLines(formation).flat();
+  const setDetail = (index, key, value) =>
+    onDetails(places.map((_, i) => (i === index ? { ...details[i], [key]: value } : details[i] ?? {})));
   return (
     <fieldset className="field wide">
       <legend>Players</legend>
@@ -22,7 +24,8 @@ function Picks({ formation, picks, onChange }) {
             .filter((p) => p.id === current || !chosen.has(p.id))
             .sort((a, b) => (b.position === position) - (a.position === position) || a.name.localeCompare(b.name));
           return (
-            <label key={index} className="field">
+            <div key={index} className="pick">
+            <label className="field">
               <span>{POSITIONS[position]}</span>
               <select
                 value={current}
@@ -34,6 +37,18 @@ function Picks({ formation, picks, onChange }) {
                 ))}
               </select>
             </label>
+            <label className="field">
+              <span>Position</span>
+              <select aria-label={`Position ${index + 1}`} value={details[index]?.pos ?? ''} onChange={(e) => setDetail(index, 'pos', e.target.value)}>
+                <option value="">Auto ({positionLabel(null, position)})</option>
+                {PITCH_POSITIONS.map((p) => <option key={p} value={p}>{p}</option>)}
+              </select>
+            </label>
+            <label className="field">
+              <span>Rating</span>
+              <input type="number" min="1" max="10" step="0.1" inputMode="decimal" aria-label={`Rating ${index + 1}`} value={details[index]?.rating ?? ''} onChange={(e) => setDetail(index, 'rating', e.target.value)} />
+            </label>
+            </div>
           );
         })}
       </div>
@@ -49,10 +64,14 @@ export default function TeamOfWeekAdmin() {
 
   const save = (v) =>
     run(async () => {
-      const picks = formationLines(v.formation).flat().map(({ index }) => v.picks[index] ?? null);
+      const places = formationLines(v.formation).flat();
+      const picks = places.map(({ index }) => v.picks[index] ?? null);
+      const details = places.map(({ index }) => ({
+        pos: v.details[index]?.pos || null, rating: cleanRating(v.details[index]?.rating),
+      }));
       if (v.published && picks.some((p) => !p)) throw new Error('Fill every place before publishing, or save it as a draft.');
       await saveRow('team_of_week', {
-        title: v.title.trim(), season: v.season, formation: v.formation, picks, published: v.published,
+        title: v.title.trim(), season: v.season, formation: v.formation, picks, details, published: v.published,
       }, editing.id);
     }, v.published ? 'Team of the Week published' : 'Draft saved');
 
@@ -60,7 +79,7 @@ export default function TeamOfWeekAdmin() {
     const last = seasonFixtures.filter((f) => !f.competition_id && f.status === 'completed').reduce((n, f) => Math.max(n, f.matchday), 0);
     return {
       title: last ? `Matchday ${last}` : 'Week 1', season: data.settings.current_season,
-      formation: data.team_of_week.at(-1)?.formation ?? '2-3-1', picks: [], published: false,
+      formation: data.team_of_week.at(-1)?.formation ?? '2-3-1', picks: [], details: [], published: false,
     };
   };
 
@@ -73,7 +92,7 @@ export default function TeamOfWeekAdmin() {
           <div className="admin-head">
             <h2>{t.title} {!t.published && <span className="draft">Hidden</span>}</h2>
             <div className="row-actions">
-              <RowButton label={`Edit ${t.title}`} onClick={() => setEditing({ ...t, picks: [...t.picks] })}>Edit</RowButton>
+              <RowButton label={`Edit ${t.title}`} onClick={() => setEditing({ ...t, picks: [...t.picks], details: [...(t.details ?? [])] })}>Edit</RowButton>
               <RowButton label={`Delete ${t.title}`} danger onClick={() => setDeleting(t)}>Delete</RowButton>
             </div>
           </div>
@@ -95,7 +114,15 @@ export default function TeamOfWeekAdmin() {
           onSubmit={save}
           onClose={() => setEditing(null)}
         >
-          {(values, change) => <Picks formation={values.formation} picks={values.picks} onChange={(p) => change('picks', p)} />}
+          {(values, change) => (
+            <Picks
+              formation={values.formation}
+              picks={values.picks}
+              details={values.details}
+              onChange={(p) => change('picks', p)}
+              onDetails={(d) => change('details', d)}
+            />
+          )}
         </FormModal>
       )}
       {deleting && (

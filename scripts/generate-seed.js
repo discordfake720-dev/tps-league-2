@@ -31,7 +31,7 @@ update public.fixtures set status = 'completed' where id in (${[...played].map(l
 ${insert('transfers', transfers, ['id', 'player_id', 'from_team_id', 'to_team_id', 'type', 'transfer_date', 'note'])}
 ${insert('news', news, ['id', 'category', 'title', 'excerpt', 'body', 'fixture_id', 'published', 'published_at'])}
 ${insert('competitions', competitions, ['id', 'name', 'type', 'season', 'seeds', 'published'])}
-${insert('team_of_week', team_of_week.map((t) => ({ ...t, picks: JSON.stringify(t.picks) })), ['id', 'season', 'title', 'formation', 'picks', 'published'])}
+${insert('team_of_week', team_of_week.map((t) => ({ ...t, picks: JSON.stringify(t.picks), details: JSON.stringify(t.details) })), ['id', 'season', 'title', 'formation', 'picks', 'details', 'published'])}
 commit;
 `;
 

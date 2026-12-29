@@ -46,6 +46,10 @@ Optionally set an `ALLOWED_ORIGIN` secret to your website address.
 
 Run `supabase/migrations/20261229010000_clean_sheets.sql` once (after the earlier files).
 
+## Ratings on the Team of the Week
+
+Run `supabase/migrations/20261229020000_totw_ratings.sql` once.
+
 ## Discord announcements
 
 See [DISCORD-SETUP.md](DISCORD-SETUP.md).
@@ -65,7 +69,7 @@ Suggested order for a new league: **League settings, Teams, Players, Fixtures, R
 | Create a cup or playoffs, choose seeding, schedule ties | Cup & playoffs |
 | Pick the Man of the Match, clean sheets (0, 0.5, 1), enter penalties | Fixtures & results > Result |
 | Add a YouTube highlight to a match or article | Fixtures & results > Edit, or News |
-| Pick a Team of the Week (5, 7 or 11-a-side) | Team of the Week |
+| Pick a Team of the Week (5, 7 or 11-a-side), with positions and ratings | Team of the Week |
 
 The league table and player statistics are calculated from results. Nobody types them in.
 Teams level on points are ranked by goal difference, goals scored, then name.

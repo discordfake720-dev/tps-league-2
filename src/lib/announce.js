@@ -1,3 +1,5 @@
+import { formationLines, positionLabel } from './formations.js';
+
 // Writes a first draft of an announcement from what is on the website now.
 // The admin can edit every word before sending.
 export const ANNOUNCE_KINDS = [
@@ -47,9 +49,10 @@ export function buildDraft(kind, league) {
     return {
       title: week ? `Team of the Week: ${week.title}` : 'Team of the Week',
       path: '/stats',
-      message: lines((week?.picks ?? []).map((id) => {
-        const player = playerById.get(id);
-        return player && `${player.position}  **${player.name}** (${teamById.get(player.team_id)?.short_name ?? 'Free'})`;
+      message: lines((week ? formationLines(week.formation).flat() : []).map(({ index, position }) => {
+        const player = playerById.get(week.picks[index]);
+        const rating = week.details?.[index]?.rating;
+        return player && `${positionLabel(week.details?.[index], position)}  **${player.name}** (${teamById.get(player.team_id)?.short_name ?? 'Free'})${rating != null ? `, ${Number(rating).toFixed(1)}` : ''}`;
       })) || 'The new Team of the Week is on the website.',
     };
   }

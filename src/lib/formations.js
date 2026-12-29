@@ -17,3 +17,18 @@ export function formationLines(formation) {
     return Array.from({ length: count }, () => ({ index: index++, position }));
   });
 }
+
+export const PITCH_POSITIONS = ['GK', 'RB', 'CB', 'LB', 'CDM', 'CM', 'CAM', 'RM', 'LM', 'RW', 'LW', 'ST', 'CF'];
+
+const DEFAULT_LABEL = { GK: 'GK', DF: 'CB', MF: 'CM', FW: 'ST' };
+
+/** The position shown under a pick: the admin's choice, else one that fits the line. */
+export const positionLabel = (detail, linePosition) => detail?.pos || DEFAULT_LABEL[linePosition];
+
+/** Form value -> stored rating: 1 to 10 with one decimal, or null if left empty. */
+export function cleanRating(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+  const rating = Number(String(value).replace(',', '.'));
+  if (!(rating >= 1 && rating <= 10)) throw new Error('Ratings must be between 1 and 10, for example 8.5.');
+  return Math.round(rating * 10) / 10;
+}

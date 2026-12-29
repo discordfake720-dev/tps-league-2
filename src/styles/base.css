@@ -1,11 +1,13 @@
-/* Black and white, taken from the league badge. Contrast, type size and
-   inverted bands carry the hierarchy; there is no accent colour. */
+/* Black and white from the league badge, plus one violet accent taken from the
+   banner artwork. Use it for small marks only. */
 :root {
   --paper: #fff;
   --ink: #000;
   --soft: #f2f2f2;
   --line: #dcdcdc;
   --grey: #5c5c5c;
+  --accent: #6a35e0;       /* on white */
+  --accent-bright: #9d74ff; /* on black */
   --font: 'Archivo Variable', system-ui, sans-serif;
   color-scheme: light;
 }
@@ -404,3 +406,22 @@ a.bracket-tie:hover { box-shadow: 6px 6px 0 var(--ink); }
   .player-card { width: min(360px, 100%); margin-inline: auto; }
 }
 .tabs.grid button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Accent: a few small marks, nothing large */
+::selection { background: var(--accent); color: #fff; }
+.nav a::after { background: var(--accent-bright); }
+.page-title, .ticker { border-bottom: 3px solid var(--accent); }
+.section-head, .board-grid h2, .matchday h2 { border-image: linear-gradient(90deg, var(--accent) 0 88px, var(--ink) 88px) 1; }
+.section-head h2::before { background: linear-gradient(90deg, var(--accent) 0 38%, transparent 38% 62%, var(--accent) 62%); }
+.leader-value { color: var(--accent-bright); }
+.table tbody tr { transition: background .15s; }
+.table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.button:not(.ghost):not(.danger):hover { border-color: var(--accent); color: var(--accent); }
+
+/* Ratings and positions on the Team of the Week */
+.pitch-face { position: relative; display: inline-block; margin-bottom: .15rem; }
+.pitch-face .avatar { display: block; }
+.pitch-board .avatar { border-color: var(--accent-bright); }
+.rating { position: absolute; top: -6px; left: calc(100% - 16px); min-width: 2.3em; padding: .1rem .3rem; background: var(--accent); color: #fff; font-size: .85rem; font-weight: 800; line-height: 1.3; border: 1px solid #fff; }
+.pitch-board small em { font-style: normal; font-weight: 800; color: var(--accent-bright); margin-right: .2rem; }
+@media (max-width: 500px) { .rating { font-size: .7rem; left: calc(100% - 12px); } }
